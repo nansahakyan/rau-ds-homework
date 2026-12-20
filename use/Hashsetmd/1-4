@@ -1,0 +1,209 @@
+
+#include <iostream>
+#include <vector>
+#include <list>
+#include <functional>
+using namespace std;
+
+template <typename T>
+class HashSet {
+private:
+    vector<list<T>> buckets;
+    size_t num_buckets;
+    hash<T> hasher;
+
+public:
+    explicit HashSet(size_t initial_buckets = 101)
+        : buckets(initial_buckets), num_buckets(initial_buckets) {
+    }
+
+    size_t getBucketIndex(const T& element) const {
+        return hasher(element) % num_buckets;
+    }
+};
+
+int main() {
+    HashSet<int> numbers;
+
+    cout << "Bucket index: " << numbers.getBucketIndex(25) << endl;
+
+    return 0;
+}
+
+
+#include <iostream>
+#include <vector>
+#include <list>
+#include <functional>
+using namespace std;
+
+template <typename T>
+class HashSet {
+private:
+    vector<list<T>> buckets;
+    size_t num_buckets;
+    hash<T> hasher;
+
+public:
+    explicit HashSet(size_t initial_buckets = 101)
+        : buckets(initial_buckets), num_buckets(initial_buckets) {
+    }
+
+    size_t getBucketIndex(const T& element) const {
+        return hasher(element) % num_buckets;
+    }
+
+    bool contains(const T& element) const {
+        size_t index = getBucketIndex(element);
+
+        for (const auto& item : buckets[index]) {
+            if (item == element) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+};
+
+int main() {
+    HashSet<int> numbers;
+
+    cout << numbers.contains(10) << endl;
+
+    return 0;
+}
+
+
+#include <iostream>
+#include <vector>
+#include <list>
+#include <functional>
+using namespace std;
+
+template <typename T>
+class HashSet {
+private:
+    vector<list<T>> buckets;
+    size_t num_buckets;
+    hash<T> hasher;
+
+public:
+    explicit HashSet(size_t initial_buckets = 101)
+        : buckets(initial_buckets), num_buckets(initial_buckets) {
+    }
+
+    size_t getBucketIndex(const T& element) const {
+        return hasher(element) % num_buckets;
+    }
+
+    bool contains(const T& element) const {
+        size_t index = getBucketIndex(element);
+
+        for (const auto& item : buckets[index]) {
+            if (item == element) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    void insert(const T& element) {
+        if (contains(element)) {
+            return;
+        }
+
+        size_t index = getBucketIndex(element);
+        buckets[index].push_back(element);
+    }
+};
+
+int main() {
+    HashSet<int> numbers;
+
+    numbers.insert(10);
+    numbers.insert(20);
+    numbers.insert(30);
+    numbers.insert(20);
+
+    cout << numbers.contains(10) << endl;
+    cout << numbers.contains(20) << endl;
+    cout << numbers.contains(30) << endl;
+
+    return 0;
+}
+
+
+#include <iostream>
+#include <vector>
+#include <list>
+#include <functional>
+using namespace std;
+
+template <typename T>
+class HashSet {
+private:
+    vector<list<T>> buckets;
+    size_t num_buckets;
+    hash<T> hasher;
+
+public:
+    explicit HashSet(size_t initial_buckets = 101)
+        : buckets(initial_buckets), num_buckets(initial_buckets) {
+    }
+
+    size_t getBucketIndex(const T& element) const {
+        return hasher(element) % num_buckets;
+    }
+
+    bool contains(const T& element) const {
+        size_t index = getBucketIndex(element);
+
+        for (const auto& item : buckets[index]) {
+            if (item == element) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    void insert(const T& element) {
+        if (contains(element)) {
+            return;
+        }
+
+        size_t index = getBucketIndex(element);
+        buckets[index].push_back(element);
+    }
+
+    void remove(const T& element) {
+        size_t index = getBucketIndex(element);
+
+        for (auto it = buckets[index].begin();
+             it != buckets[index].end(); ++it) {
+
+            if (*it == element) {
+                buckets[index].erase(it);
+                return;
+            }
+        }
+    }
+};
+
+int main() {
+    HashSet<int> numbers;
+
+    numbers.insert(10);
+    numbers.insert(20);
+    numbers.insert(30);
+
+    cout << numbers.contains(20) << endl;
+
+    numbers.remove(20);
+
+    cout << numbers.contains(20) << endl;
+
+    return 0;
+}
